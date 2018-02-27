@@ -19,7 +19,18 @@
         MdeModulePkg/MdeModulePkg.dec
     }
 
-2. Enable VPD PCD in DSC and FDF
+2. Enable multiple SKUs in DSC
+
+    Example in DSC:
+    [Defines]
+      SKUID_IDENTIFIER = ALL
+
+    [SkuIds]
+      0|DEFAULT  # The entry: 0|DEFAULT is reserved and always required.
+      1|SKU1     # SKU1 name and its SkuId value
+      2|SKU2     # SKU2 name and its SkuId value
+
+3. Enable VPD PCD in DSC and FDF
 . Define VPD_TOOL_GUID in [Defines] section
 . Reserve VPD region in FDF
 . Declare gEfiMdeModulePkgTokenSpaceGuid.PcdNvStoreDefaultValueBuffer in [PcdsDynamicExVpd] section of DSC
@@ -43,7 +54,19 @@
     FILE = $(OUTPUT_DIRECTORY)/$(TARGET)_$(TOOL_CHAIN_TAG)/FV/8C3D856A-9BE6-468E-850A-24F7A8D38E08.bin
     ...
 
-3. Configure PCD type, and specify PCD field value in DSC.
+4. Configure PCD type, and specify PCD field value in DSC for the different SkuId.
+
+    Example in DSC:
+    [PcdsDynamicDefault.common.DEFAULT]
+      gTokenSpaceGuid.PcdMyDevicePath.Path|{DEVICE_PATH("PciRoot(0x0)/Pci(0x1F, 0x2)/Sata(0x0, 0xFFFF, 0x0)")}
+
+    [PcdsDynamicDefault.common.SKU1]
+      gTokenSpaceGuid.PcdMyDevicePath.Path|{DEVICE_PATH("PciRoot(0x0)/Pci(0x1F, 0x2)/Sata(0x1, 0xFFFF, 0x0)")}
+
+    [PcdsDynamicDefault.common.SKU2]
+      gTokenSpaceGuid.PcdMyDevicePath.Path|{DEVICE_PATH("Fv(EB216561-961F-47EE-9EF9-CA426EF547C2)/FvFile(8C3D856A-9BE6-468E-850A-24F7A8D38E08)")}
+
+5. Configure PCD type, and specify PCD field value in DSC for the different store.
 
     Example in DSC:
     [PcdsDynamicHii.common.DEFAULT.STANDARD]
@@ -58,7 +81,7 @@
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar.Field16|0x1
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar.SubmittedCallback|18
 
-4. Set SkuId (PlatformId) in early PEIM. Platform code knows how to detect current PlatformId.
+6. Set SkuId (PlatformId) in early PEIM. Platform code knows how to detect current PlatformId.
 
     Example in EarlyPeim.c
     //
@@ -66,7 +89,7 @@
     //
     LibPcdSetSku (PlatformId);
 
-5. Set gEfiMdeModulePkgTokenSpaceGuid.PcdSetNvStoreDefaultId in early PEIM to enable variable default setting.
+7. Set gEfiMdeModulePkgTokenSpaceGuid.PcdSetNvStoreDefaultId in early PEIM to enable variable default setting.
     This step must be after SetSku. Otherwise, the default setting may be wrong.
     0 means Standard default, 1 means Manufacturing default.
 
