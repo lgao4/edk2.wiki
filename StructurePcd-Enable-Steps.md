@@ -1,10 +1,10 @@
 0. StructurePcd depends on BaseTools source build
    BaseTools source build must be enabled first as below.
-##   cd Workspace
-##   set PYTHON_HOME=C:\Python27
-##   edksetup.bat --nt32
-##   nmake -f %BASE_TOOLS_PATH%\Makefile
-##   build –p XXXPkg\XXXPkg.dsc
+* cd Workspace
+* set PYTHON_HOME=C:\Python27
+* edksetup.bat --nt32
+* nmake -f %BASE_TOOLS_PATH%\Makefile
+* build –p XXXPkg\XXXPkg.dsc
 
 1.  Define StructurePcd in DEC. One PCD is mapped to one C structure.
     Example in DEC:
