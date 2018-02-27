@@ -6,8 +6,10 @@
 * nmake -f %BASE_TOOLS_PATH%\Makefile
 * build –p XXXPkg\XXXPkg.dsc
 
-1.  Define StructurePcd in DEC. One PCD is mapped to one C structure.
+1. Define StructurePcd in DEC. One PCD is mapped to one C structure.
+
     Example in DEC:
+
 `    [PcdsDynamic, PcdsDynamicEx]`
     `#PcdTokenSpaceGuid.PcdName|InitValue|C Structure Name|TokenNumber`
     `gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar|{0xFF}|MY_EFI_VARSTORE_DATA|0x00010077 {`
