@@ -8,15 +8,15 @@
 
 1.  Define StructurePcd in DEC. One PCD is mapped to one C structure.
     Example in DEC:
-    [PcdsDynamic, PcdsDynamicEx]
-    #PcdTokenSpaceGuid.PcdName|InitValue|C Structure Name|TokenNumber
-    gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar|{0xFF}|MY_EFI_VARSTORE_DATA|0x00010077 {
-      <HeaderFiles>
-        NVDataStruc.h
-      <Packages>
-        MdePkg/MdePkg.dec
-        MdeModulePkg/MdeModulePkg.dec
-    }
+`    [PcdsDynamic, PcdsDynamicEx]`
+    `#PcdTokenSpaceGuid.PcdName|InitValue|C Structure Name|TokenNumber`
+    `gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar|{0xFF}|MY_EFI_VARSTORE_DATA|0x00010077 {`
+      `<HeaderFiles>`
+        `NVDataStruc.h`
+      `<Packages>`
+        `MdePkg/MdePkg.dec`
+        `MdeModulePkg/MdeModulePkg.dec`
+    `}`
 
 2.  Enable VPD PCD in DSC and FDF
     3.1 Define VPD_TOOL_GUID in [Defines] section
