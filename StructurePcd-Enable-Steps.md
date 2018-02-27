@@ -1,10 +1,10 @@
 0. StructurePcd depends on BaseTools source build
    BaseTools source build must be enabled first as below.
-  1.	cd Workspace
-  2.	set PYTHON_HOME=C:\Python27
-  3.	edksetup.bat --nt32
-  4.	nmake -f %BASE_TOOLS_PATH%\Makefile
-  5.	build –p XXXPkg\XXXPkg.dsc
+##   cd Workspace
+##   set PYTHON_HOME=C:\Python27
+##   edksetup.bat --nt32
+##   nmake -f %BASE_TOOLS_PATH%\Makefile
+##   build –p XXXPkg\XXXPkg.dsc
 
 1.  Define StructurePcd in DEC. One PCD is mapped to one C structure.
     Example in DEC:
@@ -22,18 +22,14 @@
     3.1 Define VPD_TOOL_GUID in [Defines] section
     3.2 Reserve VPD region in FDF
     3.3 Declare gEfiMdeModulePkgTokenSpaceGuid.PcdNvStoreDefaultValueBuffer in [PcdsDynamicExVpd] section of DSC
-
     Example in DSC:
     [Defines]
     VPD_TOOL_GUID                       = 8C3D856A-9BE6-468E-850A-24F7A8D38E08
-
     [DefaultStores]
       0|STANDARD             # UEFI Standard default  0|STANDARD is reserved.
       1|MANUFACTURING        # UEFI Manufacturing default 1|MANUFACTURING is reserved.
-
     [PcdsDynamicExVpd.common.DEFAULT]
       gEfiMdeModulePkgTokenSpaceGuid.PcdNvStoreDefaultValueBuffer|*
-
     Example in FDF:
     [FD.Platform]
     ...
@@ -49,7 +45,6 @@
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar.Field8|18
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar.Field16|0x0
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar.SubmittedCallback|20
-
     [PcdsDynamicHii.common.DEFAULT.MANUFACTURING]
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar|L"MyEfiVar"|gDriverSampleFormSetGuid|0x00|{0x0}|NV, BS
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar.Field8|20
@@ -66,11 +61,9 @@
 5.  Set gEfiMdeModulePkgTokenSpaceGuid.PcdSetNvStoreDefaultId in early PEIM to enable variable default setting.
     This step must be after SetSku. Otherwise, the default setting may be wrong.
     0 means Standard default, 1 means Manufacturing default.
-
     Example in EarlyPeim.inf
     [Pcds]
     gEfiMdeModulePkgTokenSpaceGuid.PcdSetNvStoreDefaultId
-
     Example in EarlyPeim.c
     //
     // Enable Standard default on the first boot
