@@ -1,12 +1,13 @@
 0. StructurePcd depends on BaseTools source build
    BaseTools source build must be enabled first as below.
-cd Workspace
-set PYTHON_HOME=C:\Python27
-edksetup.bat --nt32
-nmake -f %BASE_TOOLS_PATH%\Makefile
-build –p XXXPkg\XXXPkg.dsc
+. cd Workspace
+. set PYTHON_HOME=C:\Python27
+. edksetup.bat --nt32
+. nmake -f %BASE_TOOLS_PATH%\Makefile
+. build –p XXXPkg\XXXPkg.dsc
 
 1.  Define StructurePcd in DEC. One PCD is mapped to one C structure.
+
     Example in DEC:
     [PcdsDynamic, PcdsDynamicEx]
     #PcdTokenSpaceGuid.PcdName|InitValue|C Structure Name|TokenNumber
@@ -44,7 +45,7 @@ build –p XXXPkg\XXXPkg.dsc
 
 3.  Configure PCD type, and specify PCD field value in DSC.
     Example in DSC:
-    [PcdsDynamicHii.common.DEFAULT. STANDARD]
+    [PcdsDynamicHii.common.DEFAULT.STANDARD]
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar|L"MyEfiVar"|gDriverSampleFormSetGuid|0x00|{0x0}|NV, BS
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar.Field8|18
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar.Field16|0x0
@@ -57,6 +58,7 @@ build –p XXXPkg\XXXPkg.dsc
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar.SubmittedCallback|18
 
 4.  Set SkuId (PlatformId) in early PEIM. Platform code knows how to detect current PlatformId.
+
     Example in EarlyPeim.c
     //
     // SetSku PlatformId
