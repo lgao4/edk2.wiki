@@ -19,7 +19,7 @@
 
 2. Define PCD with C structure in DEC. Structure name, header file and the dependency package dec files are required. 
 
-    Example in Test.h:
+    Example in TestPkg.dec:
     [PcdsFixedAtBuild, PcdsPatchableInModule, PcdsDynamic, PcdsDynamicEx] 
       gStructuredPcdPkgTokenSpaceGuid.PcdTest|{0x0}|TEST|0x00010080 {
         <HeaderFile>
@@ -31,7 +31,7 @@
 
 3. Assign PCD field value in DEC/DSC
 
-    Example in DEC/DSC:
+    Example in TestPkg.dec or TestPkg.dsc:
     gStructuredPcdPkgTokenSpaceGuid.PcdTest.Bool|TRUE
     gStructuredPcdPkgTokenSpaceGuid.PcdTest.A|MACRO_A
     gStructuredPcdPkgTokenSpaceGuid.PcdTest.C|0xFEDC
@@ -40,7 +40,7 @@
     gStructuredPcdPkgTokenSpaceGuid.PcdTest.Array[1].Foo|"ABC"
     gStructuredPcdPkgTokenSpaceGuid.PcdTest.FlexibleArray|"PcdTest"
 
-4. Access PCD in C source file
+4. Access PCD in module source files
 
     Module.inf
     [Pcd]
