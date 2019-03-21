@@ -17,26 +17,26 @@ to get PCD value pointer, then convert it to C array, and access the element val
 * If PCD is declared as C Structure or Array, its value can be specified with C style value. 
 For example:
 
-`gTestPkgTokenSpaceGuid.PcdName|{CODE({
+`gTestPkgTokenSpaceGuid.PcdName|{CODE({`
 
-  {0, {0, 0, 0, 0,  0, 0, 0}},
+`  {0, {0, 0, 0, 0,  0, 0, 0}},`
 
-  {0, {0, 0, 0, 0,  0, 0, 0}},
+`  {0, {0, 0, 0, 0,  0, 0, 0}},`
 
-  {0, {0, 0, 0, 0,  0, 0, 0}},
+`  {0, {0, 0, 0, 0,  0, 0, 0}},`
 
-  {0, {0, 0, 0, 0,  0, 0, 0}},
+`  {0, {0, 0, 0, 0,  0, 0, 0}},`
 
-  {0, {0, 0, 0, 0,  0, 0, 0}},
+`  {0, {0, 0, 0, 0,  0, 0, 0}},`
 
-  {0, {0, 0, 0, 0,  0, 0, 0}},
+`  {0, {0, 0, 0, 0,  0, 0, 0}},`
 
-  {0, {0, 0, 0, 0,  0, 0, 0}},
+`  {0, {0, 0, 0, 0,  0, 0, 0}},`
 
-  {0, {0, 0, 0, 0,  0, 0, 0}},
+`  {0, {0, 0, 0, 0,  0, 0, 0}},`
 
-  {0, {0, 0, 0, 0,  0, 0, 0}},
+`  {0, {0, 0, 0, 0,  0, 0, 0}},`
 
-  {0, {0, 0, 0, 0,  0, 0, 0}},
+`  {0, {0, 0, 0, 0,  0, 0, 0}},`
 
-})}`
+`})}`
