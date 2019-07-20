@@ -1,9 +1,7 @@
 0. StructurePcd depends on BaseTools source build
    BaseTools source build must be enabled first as below.
-. cd Workspace
-. set PYTHON_HOME=C:\Python27
-. edksetup.bat --nt32
-. nmake -f %BASE_TOOLS_PATH%\Makefile
+. cd edk2
+. edksetup.bat Rebuild
 . build –p XXXPkg\XXXPkg.dsc
 
 1. Define StructurePcd in DEC. One PCD is mapped to one C structure.
@@ -39,7 +37,7 @@
     FILE = $(OUTPUT_DIRECTORY)/$(TARGET)_$(TOOL_CHAIN_TAG)/FV/8C3D856A-9BE6-468E-850A-24F7A8D38E08.bin
     ...
 
-3. Enable multiple SKUs in DSC
+3. Enable multiple SKUs in DSC. 
 
     Example in DSC:
     [Defines]
@@ -50,7 +48,9 @@
       1|SKU1     # SKU1 name and its SkuId value
       2|SKU2     # SKU2 name and its SkuId value
 
-4. Configure PCD type, and specify PCD field value in DSC for the different SkuId.
+4. Configure PCD type, and specify PCD field value in DSC for the different SkuId. The same PCD value 
+   can be specified in DEFAULT SKU. Other SKU can inherit full PCD setting from DEFAULT SKU. They only 
+   need to specify their different PCD value. 
 
     Example in DSC:
     [PcdsDynamicDefault.common.DEFAULT]
@@ -77,8 +77,9 @@
       0|STANDARD             # UEFI Standard default  0|STANDARD is reserved.
       1|MANUFACTURING        # UEFI Manufacturing default 1|MANUFACTURING is reserved.
 
-7. Configure PCD type, and specify PCD field value in DSC for the different store.
-
+7. Configure PCD type, and specify PCD field value in DSC for the different store. The same PCD value is
+   only specified in Standard default store. Other default store will inherit PCD value from Standard default store.
+  
     Example in DSC:
     [PcdsDynamicHii.common.DEFAULT.STANDARD]
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar|L"MyEfiVar"|gDriverSampleFormSetGuid|0x00|{0x0}|NV, BS
@@ -88,7 +89,7 @@
 
     [PcdsDynamicHii.common.DEFAULT.MANUFACTURING]
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar|L"MyEfiVar"|gDriverSampleFormSetGuid|0x00|{0x0}|NV, BS
-    gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar.Field8|20
+    # gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar.Field8|18 # the same value is not required. 
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar.Field16|0x1
     gEfiStructuredPcdPkgTokenSpaceGuid.PcdMyEfiVar.SubmittedCallback|18
 
