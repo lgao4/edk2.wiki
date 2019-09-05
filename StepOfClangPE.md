@@ -1,3 +1,5 @@
+## New CLANG9PE tool chain
+
 CLANG9PE tool chain is added to directly generate PE/COFF image (EFI image).
 This tool chain uses LLVM Clang compiler and lld linker, generates PE/COFF
 image and PDB compatible debug symbol format. Now, it supports IA32/X64 Archs.
@@ -22,14 +24,14 @@ To build source code, CLANG9PE tool chain (-t CLANG9PE) can be specified
 on Windows OS, set CLANG_HOST_BIN=n, set CLANG9PE_BIN=LLVM installed directory
 CLANG_HOST_BIN is used CLANG_HOST_PREFIX. Prefix n is for nmake.
 For example:
-  *set CLANG_HOST_BIN=n
-  *set CLANG9PE_BIN=C:\Program Files\LLVM\bin\
-  *set IASL_PREFIX=C:\Asl\
+*  set CLANG_HOST_BIN=n
+*  set CLANG9PE_BIN=C:\Program Files\LLVM\bin\
+*  set IASL_PREFIX=C:\Asl\
 
 On Linux/Mac, export CLANG9PE_BIN=LLVM installed directory, CLANG_HOST_BIN is 
 not required, because there is no prefix for make.
 For example:
-  *export CLANG9PE_BIN=/home/clang9/bin/
+*  export CLANG9PE_BIN=/home/clang9/bin/
 
 Now, CLANG9PE tool chain has been verified in Edk2 packages and Ovmf/Emulator
 with LLVM 9.0.0-rc3 on Windows and Linux OS. 
