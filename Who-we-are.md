@@ -175,8 +175,6 @@ A Reviewer is anyone with interest in contributing to Tianocore.org
 
 -   Reviewers help maintainers review code, but don\'t have push access.
 
--   Reviewers take the maintainer review role 1~4, but don't take maintainer push role 5~6.
-
 -   A designated Package Reviewer:
 
     -   shall be reasonably familiar with the Package (or some modules
