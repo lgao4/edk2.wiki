@@ -22,7 +22,7 @@
     Example in TestPkg.dec:
     [PcdsFixedAtBuild, PcdsPatchableInModule, PcdsDynamic, PcdsDynamicEx] 
       gStructuredPcdPkgTokenSpaceGuid.PcdTest|{0x0}|TEST|0x00010080 {
-        <HeaderFile>
+        <HeaderFiles>
           Guid/Test.h
         <Packages>
           MdePkg/MdePkg.dec
