@@ -50,7 +50,7 @@
     #include <Guid/Test.h>
     VOID Test () {
       TEST *TestBuffer;
-      TestBuffer = (TEST *) PcdGetPrt (PcdTest);
+      TestBuffer = (TEST *) PcdGetPtr (PcdTest);
       TestBuffer->A = 5;
       TestBuffer->Array[0].Bar = 0xE0000000;
       ZeroMem (TestBuffer->E, sizeof (TestBuffer->E));
